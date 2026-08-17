@@ -84,8 +84,8 @@ The pipeline is implemented as a **6-stage state machine** — inspired by LangG
 ```
 Document data extract Agent/
 │
-├── app.py                      # 🌐 Flask web server & REST API
-├── cli.py                      # 💻 Command-line interface
+├── app.py                      # 🌐 Flask web server & REST API (Backend Entry)
+├── cli.py                      # 💻 Command-line interface (Backend Entry)
 ├── run_tests.py                # 🧪 Test runner (10 tests)
 ├── run_app.bat                 # ▶️  One-click Windows launcher
 ├── run_tests.bat               # 🧪 One-click Windows test runner
@@ -93,7 +93,7 @@ Document data extract Agent/
 ├── LICENSE                     # 📄 MIT License file
 ├── .env.example                # 🔑 API key template
 │
-├── src/                        # ⚙️  Core package
+├── src/                        # ⚙️  Backend Core package
 │   ├── __init__.py
 │   ├── schema.py               #    Pydantic v2 data models & JSON schema
 │   ├── ingest.py               #    PDF / Image / Text ingestion & normalization
@@ -102,27 +102,30 @@ Document data extract Agent/
 │   ├── pipeline.py             #    Pipeline orchestrator (state machine)
 │   └── generate_samples.py     #    Programmatic sample document generator
 │
-├── tests/                      # 🧪 Unit & integration tests
+├── tests/                      # 🧪 Backend Unit & integration tests
 │   ├── __init__.py
 │   ├── test_schema.py
 │   ├── test_validator.py
 │   └── test_pipeline.py
 │
+├── frontend/                   # 🖥️  Frontend Web dashboard & assets
+│   ├── templates/
+│   │   └── index.html          #    Web dashboard HTML
+│   └── static/
+│       ├── css/
+│       │   └── styles.css      #    Dashboard styling
+│       └── js/
+│           └── main.js         #    Dynamic AJAX frontend logic
+│
 ├── samples/                    # 📄 Auto-generated sample input documents
 ├── outputs/                    # 📊 Pre-extracted JSON outputs
-├── templates/index.html        # 🖥️  Web dashboard UI
-├── static/css/ & js/           # 🎨 Frontend assets
 │
-└── docs/                       # 📚 PRD, design doc, tech stack, and reference notes
+└── docs/                       # 📚 Product specifications and design documentation
     ├── Document_Data_Extractor_Design_Doc.md
     ├── Document_Data_Extractor_PRD.md
     ├── Document_Data_Extractor_Tech_Stack.md
     ├── Document_Data_Extractor_Tech_Stack(Advanced).md
-    ├── VALIDATION_AND_FAILURE_CASES.md
-    ├── Document Data Extractor (Advanced).txt
-    ├── How to Build Your Agent — Step by step.txt
-    ├── Scoring (out of 100).txt
-    └── What to Submit.txt
+    └── VALIDATION_AND_FAILURE_CASES.md
 ```
 
 ---

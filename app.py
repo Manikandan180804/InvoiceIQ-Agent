@@ -28,7 +28,7 @@ except ImportError:
     from schema import get_json_schema
     from generate_samples import generate_all, SAMPLES_DIR, OUTPUTS_DIR
 
-app = Flask(__name__, static_folder="static", template_folder="templates")
+app = Flask(__name__, static_folder="frontend/static", template_folder="frontend/templates")
 app.config["MAX_CONTENT_LENGTH"] = 16 * 1024 * 1024  # 16 MB upload limit
 UPLOAD_FOLDER = os.path.join(ROOT_DIR, "uploads")
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)

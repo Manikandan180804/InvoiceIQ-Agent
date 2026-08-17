@@ -1,9 +1,0 @@
-What to Submit (All Agents)
-Every submission must include:
-
-Public GitHub repository URL — all code committed within the 24-hour window
-README with setup instructions — how to install, configure keys, and run the agent end to end
-A runnable agent — scripts or app that reviewers can execute by following the README
-Sample inputs and outputs — enough for reviewers to reproduce a working demo (data, transcripts, or screenshots)
-Tradeoff notes — a short section explaining your model/approach choices and what you'd improve with more time
-Agent-specific deliverables — as listed for your chosen agent

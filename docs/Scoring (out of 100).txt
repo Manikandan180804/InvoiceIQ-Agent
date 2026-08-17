@@ -1,6 +1,0 @@
-Scoring (out of 100)
-Working end-to-end  agent: 30
-Approach, NLP similarity method, and model choice: 25
-Code quality and organization: 20
-README clarity and reproducibility: 15
-Tradeoff notes and reasoning: 10

@@ -118,14 +118,7 @@ Document data extract Agent/
 │           └── main.js         #    Dynamic AJAX frontend logic
 │
 ├── samples/                    # 📄 Auto-generated sample input documents
-├── outputs/                    # 📊 Pre-extracted JSON outputs
-│
-└── docs/                       # 📚 Product specifications and design documentation
-    ├── Document_Data_Extractor_Design_Doc.md
-    ├── Document_Data_Extractor_PRD.md
-    ├── Document_Data_Extractor_Tech_Stack.md
-    ├── Document_Data_Extractor_Tech_Stack(Advanced).md
-    └── VALIDATION_AND_FAILURE_CASES.md
+└── outputs/                    # 📊 Pre-extracted JSON outputs
 ```
 
 ---
@@ -285,7 +278,7 @@ All checks are **pure Python functions** — fully deterministic, zero LLM invol
 
 Each check returns `pass` / `fail` / `not_applicable` — never silently swallowed. A document with failures is still returned but marked `needs_review`, not dropped.
 
-> See [`docs/VALIDATION_AND_FAILURE_CASES.md`](docs/VALIDATION_AND_FAILURE_CASES.md) for the full breakdown of edge cases, known failure modes, and how each was handled.
+> Validation logic, edge cases, and arithmetic tolerances are implemented deterministically in pure Python under `src/validator.py`.
 
 ---
 

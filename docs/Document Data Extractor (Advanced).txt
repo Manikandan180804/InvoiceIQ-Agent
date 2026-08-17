@@ -1,0 +1,12 @@
+Document Data Extractor (Advanced)
+Pulls structured fields from messy documents (invoices, receipts, purchase orders) into clean JSON.
+
+Expected Capabilities
+Read a document (PDF/Image/Text) and extract key fields (dates, amounts, line items, IDs)
+Output validated, well-structured JSON
+Add sanity checks (e.g., line items sum to the total; dates are valid)
+Handle at least two different document layouts
+Agent-Specific Deliverables
+Sample documents with varied layouts
+Extracted JSON for each document
+A note explaining validation logic and known failure cases

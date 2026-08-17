@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Data Extractor Agent</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/styles.css?v=3">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="brand">
+                <div class="logo-icon">📄</div>
+                <div>
+                    <h1>Document Data Extractor</h1>
+                    <p class="subtitle">AI Extraction & Automated Sanity Validation</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Workbench -->
+        <main class="workbench">
+            <!-- Left Side: Ingest & Samples -->
+            <aside class="panel sidebar-panel">
+                <div class="panel-header">
+                    <h2>Ingest Document</h2>
+                </div>
+
+                <!-- Dropzone -->
+                <div id="drop-zone" class="drop-zone">
+                    <div class="drop-icon">📤</div>
+                    <p class="drop-text">Drop document here or <span class="highlight">browse</span></p>
+                    <p class="drop-sub">PDF, PNG, JPG, TXT</p>
+                    <input type="file" id="file-input" class="file-input" accept=".pdf,.png,.jpg,.jpeg,.txt,.md">
+                </div>
+
+                <!-- Type Hint -->
+                <div class="form-group">
+                    <label for="type-hint">Document Type Hint:</label>
+                    <select id="type-hint" class="form-control">
+                        <option value="">Auto-Detect Type</option>
+                        <option value="invoice">Invoice</option>
+                        <option value="receipt">Receipt</option>
+                        <option value="purchase_order">Purchase Order</option>
+                    </select>
+                </div>
+
+                <button id="btn-process" class="btn btn-accent btn-block" disabled>Extract & Validate</button>
+
+                <hr class="divider">
+
+                <!-- Samples -->
+                <div class="samples-section">
+                    <h3>Quick Samples</h3>
+                    <div id="samples-list" class="samples-list">
+                        <!-- Loaded dynamically -->
+                        <div class="loading-spinner">Loading samples...</div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Right Side: Extraction & Validation View -->
+            <section class="panel dashboard-panel">
+                <div class="panel-header">
+                    <div class="tab-navigation">
+                        <button class="tab-btn active" data-tab="tab-overview">Validation Audit</button>
+                        <button class="tab-btn" data-tab="tab-structured">Structured Form</button>
+                        <button class="tab-btn" data-tab="tab-json">JSON Output</button>
+                    </div>
+                </div>
+
+                <!-- Empty State -->
+                <div id="empty-state" class="empty-state">
+                    <div class="empty-icon">🔍</div>
+                    <h3>No Document Loaded</h3>
+                    <p>Select a sample on the left or upload a file to view extraction results and validation checks.</p>
+                </div>
+
+                <!-- Processing Spinner -->
+                <div id="loader-state" class="loader-state hidden">
+                    <div class="spinner"></div>
+                    <p>Processing document & running validation checks...</p>
+                </div>
+
+                <!-- Results Container -->
+                <div id="results-state" class="results-state hidden">
+                    <div class="status-summary-bar">
+                        <div class="status-box">
+                            <span class="box-label">Status</span>
+                            <span id="status-tag" class="status-tag ok">OK</span>
+                        </div>
+                        <div class="status-box">
+                            <span class="box-label">Confidence</span>
+                            <span id="conf-val" class="conf-val">0.95</span>
+                        </div>
+                        <div class="status-box">
+                            <span class="box-label">Doc Type</span>
+                            <span id="doc-type-tag" class="doc-type-tag">Invoice</span>
+                        </div>
+                    </div>
+
+                    <!-- Tab 1: Validation Audit -->
+                    <div id="tab-overview" class="tab-content active">
+                        <div class="audit-section">
+                            <div id="validation-list" class="validation-list">
+                                <!-- Dynamic -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 2: Structured Form View -->
+                    <div id="tab-structured" class="tab-content">
+                        <div class="form-grid">
+                            <div class="form-card">
+                                <h4>Header Metadata</h4>
+                                <div class="info-row"><span>Doc #:</span><strong id="v-doc-num">-</strong></div>
+                                <div class="info-row"><span>Issue Date:</span><strong id="v-issue-date">-</strong></div>
+                                <div class="info-row"><span>Due Date:</span><strong id="v-due-date">-</strong></div>
+                                <div class="info-row"><span>Currency:</span><strong id="v-currency">-</strong></div>
+                                <div class="info-row"><span>Vendor:</span><strong id="v-vendor">-</strong></div>
+                                <div class="info-row"><span>Buyer:</span><strong id="v-buyer">-</strong></div>
+                            </div>
+                            <div class="form-card">
+                                <h4>Summary Totals</h4>
+                                <div class="info-row"><span>Subtotal:</span><strong id="v-subtotal">-</strong></div>
+                                <div class="info-row"><span>Tax:</span><strong id="v-tax">-</strong></div>
+                                <div class="info-row"><span>Discount:</span><strong id="v-discount">-</strong></div>
+                                <div class="info-row"><span>Shipping:</span><strong id="v-shipping">-</strong></div>
+                                <div class="info-row highlight-row"><span>Grand Total:</span><strong id="v-grand-total">-</strong></div>
+                            </div>
+                        </div>
+
+                        <div class="line-items-card">
+                            <h4>Line Items</h4>
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Description</th>
+                                        <th>Qty</th>
+                                        <th>Unit Price</th>
+                                        <th>Line Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="v-line-items-body">
+                                    <!-- Dynamic -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Tab 3: JSON View -->
+                    <div id="tab-json" class="tab-content">
+                        <div class="json-header">
+                            <span>JSON Output</span>
+                            <button id="btn-copy-json" class="btn btn-sm btn-outline">Copy JSON</button>
+                        </div>
+                        <pre id="json-viewer" class="json-viewer"><code></code></pre>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Evaluation Modal -->
+    <div id="eval-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Evaluation Suite Results</h2>
+                <button id="modal-close" class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="eval-modal-body">
+                <div class="loading-spinner">Evaluating all sample documents...</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/main.js?v=3"></script>
+</body>
+</html>

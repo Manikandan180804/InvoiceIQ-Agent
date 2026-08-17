@@ -1,0 +1,22 @@
+===================================================
+CLOUDHOST INC. - DIGITAL RECEIPT
+===================================================
+Receipt Number: REC-2026-55
+Issue Date: 2026-08-01
+Vendor: CloudHost Inc., Seattle WA
+Customer: DevOps Analytics Team
+
+SERVICE DETAILS:
+High-Memory Server Instance   1   $40.00   $40.00
+Automated Backup Storage      1   $ 9.00   $ 9.00
+
+FINANCIAL SUMMARY:
+Subtotal: $49.00
+Tax: $0.00
+Grand Total: $49.00
+Amount Paid: $49.00
+Balance Due: $0.00
+
+Payment Method: Credit Card (MasterCard *8812)
+Payment Terms: Paid on Receipt
+===================================================

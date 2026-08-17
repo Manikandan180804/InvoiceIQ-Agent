@@ -1,0 +1,119 @@
+How to Build Your Agent — Step by Step
+Follow these six steps in order.
+
+Each one is small.
+
+By the end you'll have a working agent.
+
+---
+
+STEP 1
+Understand the one job
+Re-read your chosen agent's Expected Capabilities.
+
+Write one sentence:
+
+> "My agent takes _____ and produces _____."
+
+If you can't fill that in, you're not ready to code yet.
+
+Example
+> "My HR agent takes an employee question and produces an answer based on the company policy PDF."
+
+---
+
+STEP 2
+Get access to an AI model
+Sign up for an LLM API (OpenAI, Anthropic, or a free option like Groq).
+Get an API key.
+Install the Python SDK using pip.
+Send one test message.
+Verify you receive a response.
+If you get a reply printed to your screen, the hardest setup is already done.
+
+---
+
+STEP 3
+Write the system prompt (the agent's instructions)
+In plain English, tell the model:
+
+Who it is.
+What its job is.
+What rules it should follow.
+Most of your agent's intelligence comes from this prompt—no machine learning training required.
+
+Example
+> "You are an HR assistant. Answer only using the policy text provided. If the answer isn't there, say you don't know."
+
+---
+
+STEP 4
+Add data or tools if your agent needs them
+Does your agent need to:
+
+Read documents?
+Save data?
+Check a calendar?
+Write small Python functions for those tasks.
+
+For document-answering agents:
+
+Load the text.
+Include the relevant parts inside the prompt (RAG — Retrieval-Augmented Generation).
+For agents that store things:
+
+Use a simple database.
+Keep it simple.
+
+Reading a PDF and pasting the text into the prompt counts.
+
+---
+
+STEP 5
+Connect it into a loop
+Wire everything together.
+
+User Input
+
+↓
+
+Fetch any needed data
+
+↓
+
+Send prompt + context to the AI model
+
+↓
+
+Receive answer
+
+↓
+
+Display the answer
+
+↓
+
+(Optional) Save the result
+
+A simple loop that repeatedly asks:
+
+> "What's your question?"
+
+is enough.
+
+This Input → Think → Act → Output cycle is your AI agent.
+
+STEP 6
+Test, then write the README
+Run your agent with 5–10 real examples and save the results.
+
+Then write a README that tells us:
+
+Exactly how to install the project
+How to configure API keys
+How to run the agent end to end
+The design choices you made
+Any tradeoffs or limitations
+If a stranger can run your project from the README, you're done.
+
+> Reviewers score what they can actually run. Make setup foolproof.
